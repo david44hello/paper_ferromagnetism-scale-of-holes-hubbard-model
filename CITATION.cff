@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25586832"
+repository-code: "https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model"

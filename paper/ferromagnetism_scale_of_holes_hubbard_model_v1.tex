@@ -1,0 +1,352 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\hypersetup{
+  pdftitle={Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\Sb}{\mathbf{S}}
+\newcommand{\nn}{\boldsymbol{n}}
+\newcommand{\mm}{\boldsymbol{m}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\kb}[1]{\lvert #1\rangle\langle #1\rvert}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+
+\title[Ferromagnetism in the Hubbard model at a low density of holes]{Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82D40, 81V74, 35P15}
+\keywords{Hubbard model, $t$-$J$ model, Nagaoka ferromagnetism, positive density of holes, phase separation, doped antiferromagnet, strong coupling, free Fermi sea, determinantal point process, Berezin--Li--Yau inequality}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25586833}{December 24, 2026, 03:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PZGJZ.CTNMR}{mathpreprints.org/PZGJZ.CTNMR}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Nagaoka's theorem says that one hole in the half-filled Hubbard model at infinite repulsion makes all spins parallel. We show that a low positive density $\delta$ of holes makes the spins parallel on the scale of the holes, if the repulsion $U$ is infinite or large enough depending on $\delta$. We consider ground states on the square and the simple cubic lattice ($d=2$ and $d=3$) with nearest neighbor hops, in the thermodynamic limit. If $U\delta^{(d+2)/d}$ is at least a constant that is given by the energy density of the Heisenberg antiferromagnet, in particular at infinite repulsion, then the average of $\langle\mathbf S_x\cdot\mathbf S_{x+y}\rangle$ over the translations tends to its largest value $\frac14$ as $\delta\to0$, uniformly for all nonzero distances $\abs y$ up to any fixed multiple of the mean distance $\delta^{-1/d}$ of the holes. On this scale the holes are a free Fermi sea. If $U\delta^{(d+2)/d}$ is fixed below this constant, then a box whose side is a fixed multiple of the distance of the holes is, with an explicit probability, one ferromagnet with a free Fermi sea of holes, and otherwise it contains no hole. This is the phase separation proposed by Emery, Kivelson and Lin, seen on the scale of the holes. This excludes, up to a vanishing fraction of the holes, polarons, droplets with a bounded number of holes, and stripes whose width is a bounded multiple of the distance of the holes. It does not exclude structures on larger scales. We do not show long range order, and we do not show that the hole-rich part is connected. The proof uses a term that was dropped in earlier work: in a sharp inequality of the type of Berezin, Li and Yau for particles in a turning spin background, the excess of the energy controls the turning of the background, the boundary of the magnetic region, and the distance of the one-particle density matrix from the Fermi projection.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PZGJZ.CTNMR}{mathpreprints.org/PZGJZ.CTNMR} and \href{https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-24, 03:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25586833}{doi:10.5281/zenodo.25586833} (latest \href{https://doi.org/10.5281/zenodo.25586832}{25586832}) \textperiodcentered{} \href{https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Results}
+
+\subsection{The model}
+Let $d=2$ or $3$, and let $\Lambda$ be the torus $(\Z/L\Z)^d$ with $L\ge4$ even and $N=L^d$ sites. The Hubbard Hamiltonian is
+\[
+ H=-\sum_{\langle x,y\rangle,\sigma}\big(c^*_{x\sigma}c_{y\sigma}+c^*_{y\sigma}c_{x\sigma}\big)+U\sum_xn_{x\uparrow}n_{x\downarrow},\qquad U>0 ,
+\]
+where $\langle x,y\rangle$ runs over the pairs of nearest neighbors, and we consider ground states with $N-h$ electrons, that is, with $h$ holes and hole density $\delta=h/N$. Let $\Sb_x=\frac12\sum_{\sigma,\sigma'}c^*_{x\sigma}\boldsymbol\sigma_{\sigma\sigma'}c_{x\sigma'}$ be the spin at $x$, which is zero on empty and on doubly occupied sites, and let $\abs y$ be the Euclidean distance of $y$ from $0$ on $\Lambda$. Let $J=4/U$. On the space without doubly occupied sites let
+\[
+ H_{tJ}=T-J\sum_{\langle x,y\rangle}P_{xy},
+\]
+where $T$ is the projected hopping term and $P_{xy}$ is the projection onto the singlet of $x$ and $y$, that is, $P_{xy}=\frac14-\Sb_x\cdot\Sb_y$ if both sites carry a spin, and $P_{xy}=0$ otherwise. For $U=\infty$ we mean $T$ on this space.
+
+Let $-aJN$ be the energy of a ground state of $H_{tJ}$ without holes, to leading order in $N$. With $\tau_2=\pi$ and $\tau_3=\frac{4\pi}3$ let
+\[
+ L_{1,d}=\int_{\R^d}(\abs p^2-1)_-\frac{\dd p}{(2\pi)^d},\qquad\varrho(m)=\frac{\tau_d}{(2\pi)^d}\,m^{d/2}=\Big(1+\frac d2\Big)L_{1,d}\,m^{d/2} .
+\]
+So $\varrho(m)$ is the density of spinless fermions with Fermi energy $m$ in the continuum. Let $\kappa_d$ and $\rho_*$ be given by
+\[
+ L_{1,d}\,\kappa_d^{1+d/2}=a,\qquad\rho_*=\varrho(\kappa_d) .
+\]
+These are the numbers that occur in \cite{I,II,III}: a polarized region with $\rho J^{d/(d+2)}$ holes per site next to an undoped antiferromagnet has the smallest energy at $\rho=\rho_*$, and there the holes cost $\kappa_dJ^{2/(d+2)}$ each, measured from the bottom $-2d$ of the band. For $d=2$ both numbers were found by Emery, Kivelson and Lin \cite{EKL} with this state as a trial state, see \cite{PL}.
+
+\subsection{Ferromagnetism}
+\begin{theorem}\label{thm:ferro}
+Consider ground states of the Hubbard model with hole density $\delta=h/N$ along a sequence with
+\[
+ \delta\to0,\qquad L\delta^{1/d}\to\infty,\qquad\Big(\frac U4\Big)^{d/(d+2)}\delta\ \to\ c\in[\rho_*,\infty] ,
+\]
+where $U=\infty$ is allowed. Then for every $\ell>0$
+\[
+ \sup_{0<\abs y\le\ell\delta^{-1/d}}\ \Big|\frac14-\frac1N\sum_{x\in\Lambda}\langle\Sb_x\cdot\Sb_{x+y}\rangle\Big|\ \longrightarrow\ 0 .
+\]
+\end{theorem}
+
+We can also take the thermodynamic limit first, at fixed $\delta$ and $U$, and then $\delta\to0$. This follows by choosing diagonal sequences. So for every $\ell$ and every $\zeta>0$ there is $\delta_0>0$ such that at every hole density $0<\delta\le\delta_0$ and every $U\ge4(1+\zeta)(\rho_*/\delta)^{(d+2)/d}$, on all sufficiently large tori, the averaged correlation is at least $\frac14-\zeta$ for all distances up to $\ell\delta^{-1/d}$.
+
+Nagaoka's theorem \cite{Nagaoka} is about one hole at $U=\infty$. For the Hubbard model with nearest neighbor hops on the square or the simple cubic lattice, a first result at a positive density of holes is in \cite{G}. If $R\to\infty$, $L/R\to\infty$ and $hR^d/N$ converges to a small positive number $c$, with $R$ as in Section~\ref{sec:windows}, then every limit of the spin state in fixed finite sets of sites, averaged over the translations, is a mixture of a state of parallel spins, with a positive weight, and an antiferromagnetic state. Explicit bounds for this weight are in \cite{I}, and in \cite{II,III} it was determined for $0<c<\rho_*$, where it is $c/\rho_*<1$. We do not know of an earlier proof that it is one, or of ferromagnetic correlations on the scale of the distance of the holes, see the reviews \cite{LiebReview,Tasaki}. For special lattices with flat or nearly flat bands there are strong results \cite{Mielke,TasakiFlat}. For $d=2$ and $U=\infty$ several numerical methods give a polarized ground state up to a hole density between $0.2$ and $0.25$ \cite{BeccaSorella,Carleo,LiuKivelson}, but an expansion at high temperature did not support this \cite{PLO}. The theorem does not show long range order. The direction of the spins may turn on scales much larger than $\delta^{-1/d}$, and for two holes on a large square torus it does turn \cite{Misaki}. So Problem 2 in \cite{LiebReview}, which asks for a total spin of order $N$, remains open. Some restriction on the density is to be expected: at $U=\infty$ and every fixed limiting density in $[0.239986,1)$ the polarized states are not ground states on large square tori \cite{Eriksson}, and for $d=3$ a trial state shows the same above the density $0.237$ \cite{HUM}.
+
+\subsection{Windows on the scale of the holes}\label{sec:windows}
+Let $R=J^{-1/(d+2)}$. For $x\in\Lambda$ let $W_\ell(x)$ be the box of side $\ell R$ around $x$. We say that there is a hole at a site if the site is empty. For $c\in(0,\infty)$ let
+\[
+ p=\min\Big(1,\frac c{\rho_*}\Big),\qquad m_c=\kappa_d\ \text{ if }c\le\rho_*,\qquad\varrho(m_c)=c\ \text{ if }c\ge\rho_* .
+\]
+
+\begin{theorem}\label{thm:window}
+Let $0<c<\infty$, and consider ground states of $H$ or of $H_{tJ}$ with $N-h$ electrons along a sequence with $R\to\infty$, $L/R\to\infty$, $hR^d/N\to c$. Let $x$ be uniformly distributed on $\Lambda$, and let $\ell>0$.
+\begin{enumerate}[label=(\roman*)]
+\item The positions of the holes in $W_\ell(x)$, relative to $x$ and divided by $R$, converge in law to the following point process in $[-\frac\ell2,\frac\ell2]^d$: with probability $1-p$ there is no point, and with probability $p$ it is the determinantal process of the projection $\one(-\Delta<m_c)$ in $L^2(\R^d)$.
+\item If $\Sb_W$ is the total spin of $W=W_\ell(x)$, then $\liminf\E\langle\Sb_W^2\rangle\,(\frac12\abs W)^{-2}\ge p$. Moreover, windows with holes are ferromagnetic: if $A$ is the event that there is a hole in $W$, then $\E\langle\one_A\Sb_W^2\rangle\,(\frac12\abs W)^{-2}-\E\langle\one_A\rangle\to0$.
+\end{enumerate}
+Now let $\delta\to0$ and $L\delta^{1/d}\to\infty$, and let either $U=\infty$, or $U<\infty$ and $\delta R^d\to\infty$. Then the same holds with $\delta^{-1/d}$ in place of $R$, with $p=1$ and $\varrho(m_c)=1$.
+\end{theorem}
+
+For $c<\infty$ the theorem also holds for every sequence of states of $H_{tJ}$ with $h$ holes whose energy is at most $F_h+o(NJ)$, where $F_h$ is the smallest energy with $h$ holes. This is what we prove.
+
+For $c<\rho_*$ the two cases in (i) are the two phases of Emery, Kivelson and Lin \cite{EKL}, a polarized metal and an undoped antiferromagnet. Theorem~\ref{thm:window} describes the holes in both of them and the spins in the first one. For the spins in the second one we refer to \cite[Theorem 1.2]{II} and \cite[Theorem 1.2]{III}: every limit of the spin state in a fixed finite set of sites, averaged over the translations, is a mixture of a state of parallel spins with the weight $p$ and a state with the lowest energy density of the Heisenberg antiferromagnet with the weight $1-p$. A fixed finite set typically contains no hole at all. Here the window contains about $\rho_*\ell^d$ holes in the first phase, and $\ell$ is arbitrary. The mean number of holes in the window converges to that of the limit process, so the numbers of holes in the windows are uniformly integrable, and the windows that contain holes but are not nearly ferromagnetic carry only a fraction $o(1)$ of the holes. So all holes, up to a fraction $o(1)$, are surrounded by a ferromagnetic region that is much larger than their distance. This excludes a gas of polarons, stripes or bubbles with a width of the order of $R$, and droplets with a bounded number of holes. It does not exclude stripes whose width is much larger than $R$, and the theorem does not say that the region is connected.
+
+\subsection{Idea of the proof}
+In \cite{II,III} the holes were described by one-particle density matrices $\Gamma\le P$, where $P=\one_\Omega\kb\chi$ is the projection onto functions that follow the direction $\chi(x)$ of the spins in a region $\Omega$. The main inequality there says that the energy is at least the classical one. We look at its excess $\cX$. The proof in \cite{II,III} subtracts a positive term, which is a quadratic form in $\one_\Omega\kb\chi$ with the weight $\min(\abs K^2/\mu,1)$ in the momentum $K$. So this term measures the boundary of $\Omega$ and the turning of $\chi$, on the scale $\mu^{-1/2}$ of the holes. If the excess is small, then $\Omega$ and $\chi$ are constant in most boxes on every fixed multiple of this scale. Moreover, $\Gamma$ is then close to $FP$, where $F$ is the projection onto the Fermi sea. The last statement has two consequences. The holes are locally free fermions. And the sites with a wrong spin are rare: a hole cannot be at such a site, so $\Gamma$ vanishes there, but $FP$ does not.
+
+\section{The excess of the energy}\label{sec:excess}
+
+We use the setting of \cite[Section 4]{II} for $d=3$ and of \cite[Section 4]{III} for $d=2$. Let $\cM=(-\pi,\pi]^d$ with the measure $\dd p/(2\pi)^d$, which we write as $\dd p$. Let $\mu>0$ be small, and let $w\ge0$ be the even function on $\cM$ that is defined there in terms of two integers $n_0,s_0$ with $2^{n_0}s_0\in[\frac12\eta\mu^{-1/2},\eta\mu^{-1/2}]$. It is close to $\abs p^2$ on the scale $\mu^{1/2}$: if $\eta$ is small and then $\mu$ is small, $w(\mu^{1/2}p)/\mu$ is close to $\abs p^2$ on every fixed ball, and $w(\mu^{1/2}p)/\mu\ge c_{n_0}\min(\abs p^2,\eta^{-2})$. We write $e=w-\mu$, and $F=\one(w<\mu)$ for the projection onto the Fermi sea in $\ell^2(\Z^d)$, or in $\ell^2(\Z^d;\C^2)$, where it acts as a scalar. Let $\rho_F=\int F(p)\dd p$. As $\eta\to0$ and $\mu\to0$, $\rho_F=(1+o(1))\varrho(\mu)$ and $\int e_-\dd p=(1+o(1))L_{1,d}\,\mu^{1+d/2}$.
+
+Let $\Omega\subset\Z^d$ be finite, let $\chi(x)\in\C^2$, $x\in\Omega$, be unit vectors with directions $\nn(x)\in\R^3$, let $P=\one_\Omega\kb\chi$ and $\mm=\one_\Omega\nn$, a function on $\Z^d$ with $\abs\mm\in\{0,1\}$. For $0\le\Gamma\le P$ let $\cQ_\theta(\Gamma)=\Tr w\Gamma-\theta\,\cW(\Gamma)$ be the form of \cite{II,III}. Here $\cW(\Gamma)\ge0$ is linear in $\Gamma$. It is the energy of the turning of $\chi$. The value of $\theta$ is $0.534$ for $d=2$ and $0.347$ for $d=3$. Let
+\begin{equation}\label{eq:X}
+ \cX(\Gamma)=\cQ_\theta(\Gamma)-\mu\Tr\Gamma+\abs\Omega\int e_-\dd p,\qquad\cB(\mm)=\int\min\Big(\frac{\abs K^2}\mu,1\Big)\abs{\hat\mm(K)}^2\dd K .
+\end{equation}
+
+\begin{lemma}\label{lem:excess}
+There are constants $c_1>0$ and $C$ such that for every $n_0$, all sufficiently small $\eta$ and then all sufficiently small $\mu$, for all $\Omega$, $\chi$ and $0\le\Gamma\le P$
+\begin{gather}
+ \cX(\Gamma)\ge c_1\,\mu^{1+d/2}\,\cB(\mm)+c_1\,\cW(\Gamma),\label{eq:surface}\\
+ \Tr e_+\Gamma+\Tr e_-(P-\Gamma)\le C\,\cX(\Gamma),\label{eq:sea}\\
+ \norm{\Gamma-FP}_2^2\le C\big(\mu^{d/2}\abs\Omega\big)^{1/2}\big(\mu^{-1}\cX(\Gamma)\big)^{1/2}+C\mu^{-1}\cX(\Gamma),\label{eq:HS}\\
+ 0\le\rho_F\abs\Omega-\Tr F\Gamma,\quad\Tr(1-F)\Gamma,\quad\Tr\Gamma(1-\Gamma)\le\text{three times the right side of }\eqref{eq:HS}.\label{eq:traces}
+\end{gather}
+\end{lemma}
+\begin{proof}
+\emph{(i)} The pair theorem, \cite[Theorem 2.3]{II} and \cite[Theorem 2.3]{III}, has the term $\int\tr\abs{\hat P(K)}^2J(K)\dd K$ for $d=3$ and $\int\tr\abs{\hat N(K)}^2J(K)\dd K$ for $d=2$ on the right side, with $N=\one_\Omega\nn\cdot\boldsymbol\sigma$. We have $\tr\abs{\hat N}^2=2\abs{\hat\mm}^2$ and $\tr\abs{\hat P}^2\ge\frac12\abs{\hat\mm}^2$. In \cite[Section 11]{II} and \cite[Section 12]{III} it is shown that $J(K)\ge c\,\mu^{1+d/2}\min(\abs K^2/\mu,1)$ for all $K\ne0$ in $\cM$, with a constant $c$ that does not depend on $n_0$, and there this term was dropped.
+
+\emph{(ii)} The same is true for some $\theta'>\theta$, namely for $\theta'=0.535$ if $d=2$ and $\theta'=0.348$ if $d=3$. We take the auxiliary maps of \cite{II,III} with the same formulas and the same numerical constants, and only replace $\theta$ by $\theta'$. The estimates in \cite{II,III} remain true, with slightly smaller constants in the lower bounds for the denominators. For $d=3$ let $\xi$ be the function in the definition of the map $\Phi_0(p)=\xi(\abs p)p/\abs p$ in \cite[Section 3]{II}. As in the proof of \cite[Lemma 3.1]{II}, $2\xi(r)^2$ is at most $2\theta'\cdot1.2471\,(r^2-1)\le0.869\,(r^2-1)$ for $r\ge1$, and at most $0.0761\,(1-r^2)$ for $r\le1$. This gives the constant $0.131$ in place of $0.134$ there. For $d=2$ the proof of \cite[Lemma 3.1]{III} gives $\frac12-\frac89\theta'>0.024$, which is larger than the constant $0.02$ that is used in \cite[Section 12]{III}. The lower bound for the function $J_0$ of the continuum, \cite[Proposition 3.2]{II} and \cite[Proposition 3.2]{III}, is proved there with interval arithmetic. We have run the same programs for $\theta'$. Let $H(K)$ be the multiple of $J_0(K)/\abs K^2$ that is used there. For $d=2$ the result is $H\ge0.060$ for $\abs K\le0.001$, $H\max(1,\frac14\abs K^2)\ge0.020$ for $0.0009\le\abs K\le31$, and $\abs K^2H\ge1.26$ for $\abs K\ge30$. For $d=3$ it is $H>0.04$ for $\abs K\le0.002$, $H\max(1,\frac14\abs K^2)>0.005$ for $0.0019\le\abs K\le10.6$, and $\abs K^2H>0.4$ for $\abs K\ge10.5$.
+
+\emph{(iii)} We have $\cQ_\theta=\cQ_{\theta'}+(\theta'-\theta)\cW$. All terms in \eqref{eq:surface} are affine in $\Gamma$, so it is enough to consider projections $\Gamma$, for which the pair theorem holds. This proves \eqref{eq:surface}. Since $\abs\Omega=\tr P(p,p)$, we have $\cX(\Gamma)=\Tr e_+\Gamma+\Tr e_-(P-\Gamma)-\theta\cW(\Gamma)$, and \eqref{eq:sea} follows.
+
+\emph{(iv)} For $0<\tau\le1$ the set $\{0\le e<\tau\mu\}$ has at most the measure $C\tau\mu^{d/2}$. So
+\[
+ \Tr(1-F)\Gamma\le\Tr\one(0\le e<\tau\mu)P+(\tau\mu)^{-1}\Tr e_+\Gamma\le C\tau\mu^{d/2}\abs\Omega+C(\tau\mu)^{-1}\cX(\Gamma),
+\]
+and in the same way we bound $\Tr F(P-\Gamma)=\rho_F\abs\Omega-\Tr F\Gamma\ge0$. We choose the best $\tau\le1$. Now
+\[
+ \Gamma-FP=(1-F)\Gamma-F(P-\Gamma) .
+\]
+The two terms have orthogonal ranges, and $\norm{(1-F)\Gamma}_2^2\le\Tr(1-F)\Gamma$, $\norm{F(P-\Gamma)}_2^2\le\Tr F(P-\Gamma)$, because $\Gamma^2\le\Gamma$ and $(P-\Gamma)^2\le P-\Gamma$. This gives \eqref{eq:HS} and the first two bounds in \eqref{eq:traces}. Since $\Gamma\le P$ are both between $0$ and $1$ and $P$ is a projection, $\Gamma(P-\Gamma)=\Gamma(1-\Gamma)$, and
+\[
+ \Tr\Gamma(1-\Gamma)=\Tr F\,\Gamma(P-\Gamma)+\Tr(1-F)\Gamma(P-\Gamma)\le\Tr F(P-\Gamma)+\Tr(1-F)\Gamma .
+\]
+Here we used that $\Gamma(P-\Gamma)$ is a positive operator that is at most $\Gamma$ and at most $P-\Gamma$.
+\end{proof}
+
+\begin{lemma}\label{lem:conseq}
+Let $\eta$ and $\mu$ be small as in Lemma~\ref{lem:excess}.
+\begin{enumerate}[label=(\alph*)]
+\item $\sum_x\abs{\mm(x+y)-\mm(x)}^2\le4(1+\mu\abs y^2)\,\cB(\mm)$ for all $y\in\Z^d$.
+\item If $\Gamma$ vanishes on a set $B\subset\Omega$, that is, $\one_B\Gamma=0$, then
+\[
+ \rho_F\abs B\le\norm{\Gamma-FP}_2^2+C\rho_F\big(\abs\Omega\,\cB(\mm)\big)^{1/2} .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) holds because $\abs{e^{iK\cdot y}-1}^2\le4(1+\mu\abs y^2)\min(\abs K^2/\mu,1)$. For (b) let $F(x-y)$ be the kernel of $F$, so $\sum_y\abs{F(y)}^2=\rho_F$. Since $P(y)$ has rank one for $y\in\Omega$,
+\[
+ \norm{\Gamma-FP}_2^2\ge\norm{\one_BFP}_2^2=\sum_{x\in B}\sum_{y\in\Omega}\abs{F(x-y)}^2\ge\rho_F\abs B-\sum_{x\in\Omega,\,y\notin\Omega}\abs{F(x-y)}^2 .
+\]
+For $x\in\Omega$, $y\notin\Omega$ we have $\abs{\mm(x)-\mm(y)}=1$. So the last sum is at most
+\[
+ \begin{split}
+ \frac12\sum_{x,y}\abs{F(x-y)}^2\abs{\mm(x)-\mm(y)}^2&=\int\abs{\hat\mm(K)}^2\int F(p)\big(1-F(p+K)\big)\dd p\dd K\\
+ &\le C\rho_F\int\min\Big(\frac{\abs K}{\mu^{1/2}},1\Big)\abs{\hat\mm(K)}^2\dd K .
+ \end{split}
+\]
+Now we use the Cauchy--Schwarz inequality and $\int\abs{\hat\mm}^2\dd K=\abs\Omega$.
+\end{proof}
+
+\section{Labels and the total excess}\label{sec:total}
+
+\subsection{Labels}
+We recall the description of a state by labels \cite[Section 3]{I}, \cite[Section 6]{II}, \cite[Section 5]{III}. The torus is divided into cells $D$ with sides between $l$ and $2l$, where $1\ll l\ll\mu^{-1/4}$, and $l^3\gg\mu^{-1/2}$ for $d=2$, $l^5\gg\mu^{-1}$ for $d=3$, as in \cite{III} and \cite{II}. We shall use only that $l\to\infty$ and $l\mu^{1/2}\to0$. The division into cells and the boxes $Q_\iota$ below are translated suitably, and this may depend on the state. A label $\omega=(\chi_D,B_D)_D$ consists of directions $\chi_D\in\C^2$ and sets $B_D\subset D$. We call the sites of $B_D$ flipped. For a state with $h$ holes, given by an antisymmetric function $f(X)$ of the positions $X$ of the holes with values in the states of the spins, the numbers or vectors
+\[
+ f_\omega(X)=\Big\langle\bigotimes_Db_{\chi_D,B_D},f(X)\Big\rangle ,\qquad b_{\chi,B}=(2j+1)^{1/2}P_j\chi_B,\quad j=\tfrac12\abs{D\setminus X}-\abs B ,
+\]
+satisfy $\int\norm{f_\omega(X)}^2\dd\omega=\norm{f(X)}^2$. Here $\chi_B$ is the product vector with the spin $\chi$ on $D\setminus(X\cup B)$ and the opposite spin on $B$, and $P_j$ is the projection onto total spin $j$. If $B_D$ contains a site of $X$ or if $j<0$, we put $b_{\chi,B}=0$. We need three facts.
+\begin{enumerate}[label=(L\arabic*),leftmargin=3em]
+\item For fixed $\omega$, $f_\omega$ is an antisymmetric function on $\Lambda^h$ with values in a fixed Hilbert space.
+\item $f_\omega(X)=0$ if a hole lies in $B_\omega=\bigcup_DB_D$.
+\item For the total spin of a cell, $\Sb_DP_j=(j+1)\sum_{\abs B=\abs{D\setminus X}/2-j}\int\nn_\chi\kb{b_{\chi,B}}\dd\chi$. So for two different cells
+\begin{equation}\label{eq:SDSD}
+ \langle\Sb_D\cdot\Sb_{D'}\rangle=\int\sum_X\norm{f_\omega(X)}^2(j_D+1)(j_{D'}+1)\,\nn_D\cdot\nn_{D'}\dd\omega .
+\end{equation}
+\end{enumerate}
+(L3) follows from the fact that $\int(2j+1)\nn_\chi\kb{\chi^{\otimes2j}}\dd\chi=\Sb/(j+1)$ on spin $j$, see the proof of \cite[Lemma 3.2]{I}.
+
+\subsection{The total excess}
+Let $\mu$ be of the order $\varepsilon^2$ with $\varepsilon\to0$, and let $\psi$ be a state of the projected model on a torus with $L\varepsilon\to\infty$, with $h$ holes, where $K=T+2dh$ is the kinetic energy above the bottom of the band. Let $\Omega\subset\Lambda$. In the proofs of \cite[Theorem 9.1]{II} and \cite[Theorem 10.1]{III} the torus is covered by boxes $Q_\iota$ of side $C_\zeta/\varepsilon$ with cut-off functions $\eta_\iota$, $\sum_\iota\eta_\iota^2=1$, and for every $\omega$ and $\iota$ there is an operator $0\le\Gamma_{\omega,\iota}\le P_{\omega,\iota}=\one_{\Omega\cap Q_\iota}\kb{\bar\chi_{D(\cdot)}}$,
+\begin{equation}\label{eq:Gamma}
+ \Gamma_{\omega,\iota}(x,x')=\eta_\iota(x)\eta_\iota(x')\one_\Omega(x)\one_\Omega(x')\,\gamma_\omega(x,x')\;\bar\chi_{D(x)}\bar\chi_{D(x')}^* ,
+\end{equation}
+where $\gamma_\omega$ is the one-particle density matrix of $f_\omega/\norm{f_\omega}$. In the last step we do not drop the excess, and find: for every $\zeta>0$ there are $\varepsilon_0$, $C'_\zeta$ and $Q_\zeta$, which depend only on $\zeta$, on $d$ and on upper and lower bounds for $\mu/\varepsilon^2$, such that for $\varepsilon\le\varepsilon_0$, $L\ge C'_\zeta/\varepsilon$, every state with $h$ holes and every $\Omega\subset\Lambda$
+\begin{equation}\label{eq:keep}
+ (1+\zeta)\langle K\rangle+Q_\zeta\varepsilon^2\sum_{x\notin\Omega}\langle p_x\rangle\ge\mu h-(1+\zeta)L_{1,d}\,\mu^{1+d/2}\abs\Omega-\zeta\varepsilon^2h+\int\norm{f_\omega}^2\sum_\iota\cX(\Gamma_{\omega,\iota})\dd\omega .
+\end{equation}
+Here $p_x$ is the projection onto the event that there is a hole at $x$. In \cite{II,III} the case that the second term on the left is larger than $\mu h$ was treated separately, because then there is nothing to prove. Here we do not make this distinction. Without it the second term on the left has to absorb the change from $f_\omega$ to $\one_\Omega f_\omega$, and this is the case if $Q_\zeta$ is large. A positive power of $\zeta$ in place of $\zeta$ makes no difference.
+
+\begin{lemma}\label{lem:total}
+Let $R\to\infty$, $L/R\to\infty$ and $hR^d/N\to c\in(0,\infty)$, and consider states of the projected model with $h$ holes whose energy for $H_{tJ}$ is at most $F_h+o(NJ)$. Let $\mu=m_cR^{-2}$. There are a random variable $s$, states $\psi_s$ with $h$ holes and sets $\Omega_s\subset\Lambda$ such that
+\begin{enumerate}[label=(\alph*)]
+\item the law of the positions of the holes in the given state is the average over $s$ of the laws in $\psi_s$, and $\abs{\langle\Sb_x\cdot\Sb_y\rangle-\E\langle\Sb_x\cdot\Sb_y\rangle_s}=o(1)$ uniformly in $x,y$,
+\item $\E\sum_{x\notin\Omega_s}\langle p_x\rangle_s=o(h)$, and $\E\abs{\Omega_s}/N\to p$,
+\item $\E\int\norm{f_\omega}^2\sum_\iota\cX(\Gamma_{\omega,\iota})\dd\omega=o(\mu^{1+d/2}N)$, if $\zeta\to0$ sufficiently slowly.
+\end{enumerate}
+Now let $\delta\to0$ and $L\delta^{1/d}\to\infty$, and let either $U=\infty$, or $U<\infty$ and $\delta R^d\to\infty$. Then the same holds with $\varrho(\mu)=\delta$, without $s$, and with $\Omega=\Lambda$, $p=1$, for states of the projected model with $h$ holes whose energy is larger than the smallest one by at most $o(\delta^{1+2/d}N)$.
+\end{lemma}
+Ground states of $H$ contain doubly occupied sites and more than $h$ empty sites. The lemma does not apply to them directly. In Section~\ref{sec:hubbard} we compare them with states of the projected model.
+\begin{proof}
+We begin with $U=\infty$. The energy $\langle K\rangle$ of a ground state is at most that of the polarized state, $\mu h-L_{1,d}\mu^{1+d/2}N+o(\delta^{1+2/d}N)$ with $\varrho(\mu)=\delta$. We put this into \eqref{eq:keep} with $\varepsilon=\delta^{1/d}$ and $\Omega=\Lambda$, and get (c). If $c=\infty$ and $U$ is finite, then the polarized state has in addition the energy $(a+o(1))JN$ compared to the smallest exchange energy, and $JN=o(\delta^{1+2/d}N)$.
+
+Now let $c<\infty$. The states $\psi_s$ are the states after a measurement of the density of singlets in blocks, with the reading $s$, from \cite[Lemma 6.1]{G}. The operators of this measurement are functions of the projections $P_{xy}$. These commute with the positions of the holes, and so the law of the positions does not change on the average. Each of the two spins $\Sb_x$, $\Sb_y$ is changed only by the factor of its own block, and this gives the second part of (a) with a bound that does not depend on the distance. We use the following facts from \cite[Lemma 6.1 and Section 8]{G}, see (G1) and (G2) in \cite[Section 8]{I}:
+\begin{gather*}
+ \E\big[\langle K\rangle_s+JD_s\big]\le F_h-F_0+2dh+o(NJ),\qquad\E\sum_xs_+(x)\langle p_x\rangle_s=o(h),\\
+ s_+\le a+o(1),\qquad\E D_s\ge\E\sum_x(a-s_+(x))-o(N) .
+\end{gather*}
+In \cite{I,G} these facts are stated for $c<1$. This is used there only to bound $F_h-F_0+2dh$ by $CcNJ$. By \cite[Proposition 3.2]{G} it is at most $C(c+c^{1+2/d})NJ$ for every $c$, and with this bound the proofs hold for every $c\in(0,\infty)$. Let $0<\eta_1<a$ and $\Omega_s=\{x:s_+(x)<\eta_1\}$. The first part of (b) follows from $\one(x\notin\Omega_s)\le s_+(x)/\eta_1$. By \eqref{eq:keep}
+\[
+ \begin{split}
+ \E\big[\langle K\rangle_s+JD_s\big]\ge{}&\mu h+\Big((a-\eta_1)J-(1+C\zeta)L_{1,d}\,\mu^{1+d/2}\Big)\E\abs{\Omega_s}\\
+ &+(1-\zeta)\,\E\int\norm{f_\omega}^2\sum_\iota\cX\dd\omega-(C\zeta+o(1))NJ .
+ \end{split}
+\]
+We have $NJ=NR^{-d-2}$ and $\mu^{1+d/2}=m_c^{1+d/2}J$. In the comparison that follows, all energies are measured from $F_0-2dh$, as in the first of the facts above. If $c\le\rho_*$, then $L_{1,d}m_c^{1+d/2}=a$, the terms with $\abs{\Omega_s}$ cancel up to $(\eta_1+C\zeta)NJ$, and $\mu h=\kappa_dhR^{-2}$ is, up to $o(NJ)$, the energy of the separated state in \cite[Section 8]{I} if $c<\rho_*$, and that of the polarized state if $c=\rho_*$, because then $aJN=L_{1,d}\,\mu^{1+d/2}N$ up to $o(NJ)$. If $c>\rho_*$, then $L_{1,d}m_c^{1+d/2}>a$. The right side is smallest for $\abs{\Omega_s}=N$, and then the first two terms are the energy of the polarized state, up to $(\eta_1+C\zeta+o(1))NJ$. In both cases the upper bound for the energy of the ground state gives (c), if $\eta_1$ and $\zeta$ go to zero slowly.
+
+For the second part of (b) we count the holes. By \eqref{eq:traces}, summed over $\omega$ and $\iota$ with the Cauchy--Schwarz inequality, and by (c),
+\[
+ h-o(h)=\E\int\norm{f_\omega}^2\sum_\iota\Tr\Gamma_{\omega,\iota}\dd\omega=\rho_F\,\E\sum_\iota\abs{\Omega_s\cap Q_\iota}+o(h)=(1+o(1))\varrho(\mu)\,\E\abs{\Omega_s}+o(h) .
+\]
+Since $h=(c+o(1))NR^{-d}$ and $\varrho(\mu)=\varrho(m_c)R^{-d}$, we get $\E\abs{\Omega_s}/N\to c/\varrho(m_c)=p$.
+\end{proof}
+
+\section{Proof of the theorems}\label{sec:proofs}
+
+Up to Section~\ref{sec:hubbard} we consider states of the projected model as in Lemma~\ref{lem:total}. We choose $s$, then $\omega$ with the probability $\norm{f_\omega}^2\dd\omega$, and $x$ uniformly in $\Lambda$. In the case $U=\infty$ or $c=\infty$ let $R=\delta^{-1/d}$, $m_c=\varrho^{-1}(1)$ and $p=1$. ``Typical'' means: with probability $1-o(1)$.
+
+\subsection{Typical windows}
+The boxes $Q_\iota$ have the side $C_\zeta R$ with $C_\zeta\to\infty$, and $\eta_\iota=1$ on $Q_\iota$ except for a part of relative volume $o(1)$. So for every fixed $\ell'$ the window $W'=W_{\ell'}(x)$ typically lies in one box $Q_\iota$ and in the set $\{\eta_\iota=1\}$. Let $\Gamma=\Gamma_{\omega,\iota}$ and $P=P_{\omega,\iota}$ for this $\iota$. We sum the inequalities of Section~\ref{sec:excess} over $\iota$ and average over $s$ and $\omega$. By Lemma~\ref{lem:total}(c) the right sides are $o(\mu^{d/2}N)$ in \eqref{eq:HS} and \eqref{eq:traces}, and $o(N)$ in Lemma~\ref{lem:conseq}, for $\abs y\le\ell'R$. Every site belongs to at most $C\ell'^dR^d$ windows $W_{\ell'}(x)$. So Markov's inequality gives, typically,
+\begin{gather}
+ \sum_{y\in W'}\abs{\mm(y)-\mm(x)}^2=o(R^d),\qquad\abs{B_\omega\cap\Omega_s\cap W'}=o(R^d),\label{eq:typ1}\\
+ \norm{\one_{W'}(\Gamma-FP)}_2=o(1),\qquad\Tr\one_{W'}\Gamma(1-\Gamma)=o(1),\qquad\Tr\one_{W'\setminus\Omega_s}\gamma_\omega=o(1) .\label{eq:typ2}
+\end{gather}
+For the second bound in \eqref{eq:typ1} we used (L2). By the first bound there are two cases. If $\mm(x)=0$, then $\Omega_s$ has only $o(R^d)$ sites in $W'$. If $\mm(x)=\nn_0\ne0$, then $\Omega_s$ contains all sites of $W'$ except $o(R^d)$, and $\nn$ is close to $\nn_0$ on most of $W'$. The second case has the probability $\E\abs{\Omega_s}/N\to p$.
+
+\subsection{The holes}
+\emph{The first case.} The kernel of $F$ satisfies $\abs{F(y)}\le\rho_F\le CR^{-d}$ and $\sum_y\abs{F(y)}^2=\rho_F$. So
+\begin{equation}\label{eq:kernel}
+ \norm{\one_{W_\ell(x)}FA}_2^2\le C\ell^dR^{-d}\sum_{y\in W'}\norm{A(y)}^2+C\ell^dR^d\sum_{\abs y\ge\ell'R/4}\abs{F(y)}^2
+\end{equation}
+for every matrix valued function $A$ with $\norm A\le1$, if $\ell'\ge4\ell$. In scaled variables $F$ converges to $F_\infty=\one(-\Delta<m_c)$, and the last term is as small as we like if $\ell'$ is large and then $R$ is large. So the right side is $o(1)$ if the first sum is $o(R^d)$ for every fixed $\ell'$. With $A=P$ we get $\norm{\one_{W_\ell(x)}\Gamma}_2=o(1)$, and with \eqref{eq:typ2} $\Tr\one_{W_\ell(x)}\Gamma=o(1)$ and $\Tr\one_{W_\ell(x)}\gamma_\omega=o(1)$. So typically there is no hole in $W_\ell(x)$.
+
+\emph{The second case.} Let $P_0=\kb{\bar\chi_0}$ belong to $\nn_0$. By \eqref{eq:typ1} and \eqref{eq:kernel} with $A=P-P_0$ the operators $\one_W\Gamma$ and $\one_WFP_0$, $W=W_\ell(x)$, are close in the Hilbert--Schmidt norm. This norm of $\one_WFP_0$ is bounded, since its square is $\rho_F\abs W$. For operators $X,Y$ we have
+\begin{equation}\label{eq:XY}
+ \norm{XX^*-YY^*}_1\le(\norm X_2+\norm Y_2)\,\norm{X-Y}_2 .
+\end{equation}
+With $X=\one_W\Gamma$, $Y=\one_WFP_0$ and $\Gamma=\Gamma^2+\Gamma(1-\Gamma)$ we get from \eqref{eq:typ2}
+\[
+ \norm{\one_W\Gamma\one_W-\one_WF\one_W\otimes P_0}_1\le\Tr\one_W\Gamma(1-\Gamma)+(\norm X_2+\norm Y_2)\,\norm{X-Y}_2=o(1) .
+\]
+
+For given $\omega$ the antisymmetric function $f_\omega/\norm{f_\omega}$ defines a state $\langle\cdot\rangle_\omega$ on the algebra of the canonical anticommutation relations over $\ell^2(\Lambda)$ with the one-particle matrix $\gamma_\omega$. For $y\in\Omega_s$ let $u(y)$ be a number with $\abs{u(y)}=1$ and $v(y)=u(y)\ip{\bar\chi_0}{\bar\chi_{D(y)}}\ge0$, and let $u(y)=1$ and $v(y)=0$ for $y\notin\Omega_s$. We multiply $f_\omega(x_1,\dots,x_h)$ with $\prod_j\overline{u(x_j)}$. This does not change the law of the positions, and by \eqref{eq:Gamma} the new matrix $\gamma_\omega$ satisfies on $W\cap\Omega_s$
+\[
+ \gamma_\omega(y,y')=\overline{u(y)}\,\big\langle\bar\chi_{D(y)},\Gamma(y,y')\,\bar\chi_{D(y')}\big\rangle\,u(y') .
+\]
+By the last estimate this is close in the trace norm to the operator with the kernel $v(y)F(y-y')v(y')$ on $W$. Since $1-v(y)\le\abs{\nn(y)-\nn_0}^2$ on $\Omega_s$, \eqref{eq:typ1} gives $\norm{\one_W(1-v)F}_2^2=\rho_F\sum_{y\in W}(1-v(y))^2=o(1)$, so by \eqref{eq:XY} we can replace $v$ by $1$. The sites in $W\setminus\Omega_s$ change $\one_W\gamma_\omega\one_W$ by $o(1)$ in the trace norm, because of the last bound in \eqref{eq:typ2} and the Cauchy--Schwarz inequality. So $\one_W\gamma_\omega\one_W$ is close to $\one_WF\one_W$ in the trace norm. We identify $\ell^2(\Lambda\cap W)$ with functions in $L^2(\R^d)$ that are constant on cubes of side $1/R$. Then $\one_WF\one_W$ converges to the fixed operator $\one_WF_\infty\one_W$ in the Hilbert--Schmidt norm, and the traces converge. So it converges in the trace norm, and $\one_W\gamma_\omega\one_W$ converges to $\one_WF_\infty\one_W$ in the trace norm in probability, for every $\ell$, under the condition $\mm(x)\ne0$ of the second case.
+
+Along any subsequence there is a further one along which this holds almost surely for all $\ell\in\mathbb N$, in a suitable probability space, and the states $\langle\cdot\rangle_\omega$ converge weakly to a state $\langle\cdot\rangle_\infty$ on the algebra over $L^2(\R^d)$. Its one-particle matrix is the projection $F_\infty$. In such a state $\langle a(g)^*a(g)\rangle=0$ for $g\perp\operatorname{Ran}F_\infty$ and $\langle a(g)a(g)^*\rangle=0$ for $g\in\operatorname{Ran}F_\infty$. This determines all expectations, and the state is the quasi-free state of $F_\infty$. To pass to the law of the positions in $W$ let $E_k$ be projections of rank $k$ in $L^2(W)$ with $E_k\uparrow1$. The probability that a particle in $W$ is not in the range of $E_k$ is at most $\Tr(1-E_k)\one_W\gamma_\omega\one_W$. By the convergence in the trace norm this is small for large $k$, uniformly along the sequence. So the density matrices of the states in $W$ converge in the trace norm, and the laws of the positions converge to that of the quasi-free state, which is the determinantal process of $F_\infty$. The limit does not depend on the subsequence.
+
+With Lemma~\ref{lem:total}(a) this proves Theorem~\ref{thm:window}(i) for $H_{tJ}$.
+
+\subsection{The spins}
+Let $W=W_\ell(x)$ and let $\Sb'_W$ be the sum of $\Sb_D$ over the cells $D\subset W$. It differs from $\Sb_W$ by the spins of $o(\abs W)$ sites, because $l/R\to0$. By \eqref{eq:SDSD}
+\[
+ \langle{\Sb'_W}^{\!2}\rangle_s\ge\int\sum_X\norm{f_\omega(X)}^2\,\Big|\sum_{D\subset W}(j_D+1)\nn_D\Big|^2\dd\omega-C\ell^dR^dl^d ,
+\]
+where the last term accounts for the pairs with $D=D'$. In the second case of a typical window \eqref{eq:typ1} gives $\sum_{D\subset W}\abs{B_D}=o(R^d)$. The number of holes in $W$ is $o(R^d)$ in probability, because its mean is bounded, and $j_D=\frac12\abs{D\setminus X}-\abs{B_D}$. The field $\mm$ in \eqref{eq:typ1} belongs to the vectors $\bar\chi_D$, and $\nn_D$ in \eqref{eq:SDSD} to $\chi_D$. The two directions differ by a fixed reflection of $\R^3$, so \eqref{eq:typ1} holds for the $\nn_D$ as well, with the reflected $\nn_0$. So $\sum_{D\subset W}(j_D+1)\nn_D=\frac12\abs W\big(\nn_0+o(1)\big)$, since also $l\to\infty$ and $l/R\to0$. The integrand is nonnegative in all other cases. With Lemma~\ref{lem:total}(a) this proves the first part of (ii) for $H_{tJ}$, and for $U=\infty$. For the second part we restrict the sum over $X$ to the event $A$. This is possible because $\one_A$ and the operators of the measurement commute and \eqref{eq:SDSD} holds for every $X$ separately. In the second case of a typical window the integrand is $(\frac12\abs W)^2(1+o(1))$ as before, and in the first case $A$ has the probability $o(1)$. The upper bound is clear, since $\Sb_W^2\le\frac12\abs W(\frac12\abs W+1)$.
+
+\subsection{From the projected model to the Hubbard model}\label{sec:hubbard}
+Let a ground state of $H$ with $N-h$ electrons be given. The proof of \cite[Lemma 4.1]{G} constructs from it a state of the projected model with $h$ holes whose energy for $H_{tJ}$ is at most $F_h+C(N/U^2+h/U)$. For $c<\infty$ this is $F_h+o(NJ)$, and for $c=\infty$ it is $F_h+o(\delta^{1+2/d}N)$. So Lemma~\ref{lem:total} and the results above hold for the new state. There are three steps.
+\begin{enumerate}[label=(\arabic*)]
+\item The state is transformed with $e^S$, where $S$ is antihermitian and a sum of operators for the single bonds with norms of at most $C/U$. After it the mean number of doubly occupied sites is at most $C(N/U^3+h/U^2)$.
+\item The coherence between different sets of doubly occupied sites is removed, and then the doubly occupied sites are replaced by sites with an up spin.
+\item As many empty sites, chosen at random one after the other, are filled with up spins.
+\end{enumerate}
+Let $W\subset\Lambda$, and let $O$ be a function of the set of the holes in $W$ with $\norm O\le1$, or $O=\Sb_x\cdot\Sb_y$ with $W=\{x,y\}$, or $O=\one_A\Sb_x\cdot\Sb_y$ with $x,y\in W$. In step (1) only the bonds that meet $W$ count, and the expectation of $O$ changes by at most $\norm{[O,S]}\le C\abs W/U$. The steps (2) and (3) change it only if a site in $W$ is concerned. So they change the average of the expectations over the translations of $O$ by at most $C\abs W(U^{-3}+\delta U^{-2})$. For $O=\Sb_x\cdot\Sb_y$ all of this is at most $C/U$, and $C$ does not depend on $x-y$. For the other two and a window of side $\ell R$ we have $\abs W/U\le C\ell^dR^{-2}\to0$. If $c=\infty$, then $\abs W=\ell^d\delta^{-1}$ up to a factor that tends to $1$, and $\delta U\to\infty$. So the limits in (i) and (ii) are the same for the two states. This proves Theorem~\ref{thm:window}.
+
+The mean number of empty sites in the window converges as well. For the projected model it is $\delta\abs W$. For $H$ it is $\abs W(\delta+\langle N_2\rangle/N)$, where $N_2$ is the number of doubly occupied sites. The energy of a ground state is at most $0$ and the hopping term is at least $-2dN$, so $\langle N_2\rangle\le2dN/U$, and $\abs W/U\to0$. \qed
+
+\subsection{Every distance}
+We prove Theorem~\ref{thm:ferro}. By the last section it is enough to consider the states of the projected model there, because the averages of $\langle\Sb_x\cdot\Sb_{x+y}\rangle$ change by at most $C/U$, uniformly in $y$. Let $a(y)$ be the average of $\langle P_{x,x+y}\rangle$ over $x\in\Lambda$ in such a state. The operators $P_{xy}$ and $\frac14-\Sb_x\cdot\Sb_y$ agree if both sites carry a spin, and the other part has at most the weight $2\delta$. So we have to show that $a(y)\to0$ uniformly for $0<\abs y\le\ell R'$, $R'=\delta^{-1/d}$. For $c<\infty$ the lengths $R$ and $R'$ are of the same order, and $p=1$ because $c\ge\rho_*$. By Theorem~\ref{thm:window}(ii), which holds for all $\ell$, the average of $a(y)$ over all $y$ with $\abs y\le2\ell R'$ is $o(1)$.
+
+For two sites $u,v$ that carry a spin let $E_{uv}$ be the exchange of the two spins, so $1-E_{uv}=2P_{uv}$. For three different sites $u,v,w$ with spins $E_{uw}=E_{uv}E_{vw}E_{uv}$, and
+\[
+ 1-E_{uw}=(1-E_{uv})+E_{uv}(1-E_{vw})+E_{uv}E_{vw}(1-E_{uv}) .
+\]
+So $\norm{P_{uw}\psi}\le2\norm{P_{uv}\psi}+\norm{P_{vw}\psi}$ if $\psi$ is a vector for which the three sites carry spins. We apply this to $u=x$, $v=x+z$, $w=x+y$ and to the part of the state for which the three sites carry spins. The other part has at most the weight $3\delta$ on the average over $x$. By Minkowski's inequality for the average over $x$
+\[
+ a(y)^{1/2}\le2\,a(z)^{1/2}+a(y-z)^{1/2}+C\delta^{1/2}\qquad(z\ne0,y) .
+\]
+Let $0<\abs y\le\ell R'$. For more than half of all $z$ with $\abs z\le\ell R'$ both $a(z)$ and $a(y-z)$ are $o(1)$, uniformly in $y$. We take such a $z$. This proves the theorem. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{BeccaSorella} F. Becca and S. Sorella, Nagaoka ferromagnetism in the two-dimensional infinite-$U$ Hubbard model, Phys. Rev. Lett. \textbf{86} (2001), 3396--3399.
+\bibitem{Carleo} G. Carleo, S. Moroni, F. Becca and S. Baroni, Itinerant ferromagnetic phase of the Hubbard model, Phys. Rev. B \textbf{83} (2011), 060411(R).
+\bibitem{EKL} V. J. Emery, S. A. Kivelson and H. Q. Lin, Phase separation in the $t$-$J$ model, Phys. Rev. Lett. \textbf{64} (1990), 475--478.
+\bibitem{Eriksson} L. Eriksson, A bulk instability bound for Nagaoka ferromagnetism on the square lattice, preprint, December 2026, AIRR ARR-2026-4AT3B7V3YA9HAANZ.
+\bibitem{G} D. Goel, Two holes bind and magnetic phases coexist in the repulsive Hubbard model, preprint, December 2026, doi:10.5281/zenodo.25442552.
+\bibitem{I} D. Goel, A phase-separated state gives the Hubbard doping energy within $3.6$ percent at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25581877.
+\bibitem{II} D. Goel, Splitting into two magnetic phases minimizes the 3D Hubbard doping energy to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25583913.
+\bibitem{III} D. Goel, Splitting into two magnetic phases minimizes the Hubbard doping energy in two dimensions to leading order at strong repulsion and light doping, preprint, December 2026, doi:10.5281/zenodo.25584890.
+\bibitem{HUM} T. Hanisch, G. S. Uhrig and E. M\"uller-Hartmann, Lattice dependence of saturated ferromagnetism in the Hubbard model, Phys. Rev. B \textbf{56} (1997), 13960.
+\bibitem{LiebReview} E. H. Lieb, The Hubbard model: some rigorous results and open problems, arXiv:cond-mat/9311033.
+\bibitem{LiuKivelson} L. Liu, H. Yao, E. Berg, S. R. White and S. A. Kivelson, Phases of the infinite $U$ Hubbard model on square lattices, Phys. Rev. Lett. \textbf{108} (2012), 126406.
+\bibitem{Mielke} A. Mielke, Ferromagnetism in the Hubbard model on line graphs and further considerations, J. Phys. A \textbf{24} (1991), 3311--3321.
+\bibitem{Misaki} K. Misaki, Macroscopic spin reduction from two holes in the infinite-$U$ Hubbard model on the square torus, preprint, December 2026, Hexagon (hexagonmath.org) 2612.06523.
+\bibitem{Nagaoka} Y. Nagaoka, Ferromagnetism in a narrow, almost half-filled $s$ band, Phys. Rev. \textbf{147} (1966), 392--405.
+\bibitem{PL} W. O. Putikka and M. U. Luchini, Limits on phase separation for two-dimensional strongly correlated electrons, Phys. Rev. B \textbf{62} (2000), 1684.
+\bibitem{PLO} W. O. Putikka, M. U. Luchini and M. Ogata, Ferromagnetism in the two-dimensional $t$-$J$ model, Phys. Rev. Lett. \textbf{69} (1992), 2288--2291.
+\bibitem{Tasaki} H. Tasaki, From Nagaoka's ferromagnetism to flat-band ferromagnetism and beyond, Prog. Theor. Phys. \textbf{99} (1998), 489--548, arXiv:cond-mat/9712219.
+\bibitem{TasakiFlat} H. Tasaki, Ferromagnetism in the Hubbard models with degenerate single-electron ground states, Phys. Rev. Lett. \textbf{69} (1992), 1608--1611.
+\end{thebibliography}
+
+\end{document}
