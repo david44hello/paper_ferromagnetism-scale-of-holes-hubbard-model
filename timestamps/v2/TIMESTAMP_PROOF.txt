@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-26 15:06:35 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 7547ebca280472bedddd070f417897e753487093fc3120b3636d43b72e9c24ae
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-26 15:06:10 UTC (signed by DigiCert, serial 0x1A57852A433866BA1709F11AA87DDFBB; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-26 15:06 UTC (3 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981698 at 2026-12-26 15:32:26 UTC (block hash 000000000000000000013cea058227ea7468d59bf2931da44c0e34a2114d0a40; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 7547ebca280472bedddd070f417897e753487093fc3120b3636d43b72e9c24ae) at 2026-12-26 15:06:10 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): ferromagnetism_scale_of_holes_hubbard_model_v2.pdf.tsr certifies ferromagnetism_scale_of_holes_hubbard_model_v2.pdf (SHA-256 378a8b4d610bce59d4d7449c95a1ad64e0ca602c10bf32c954dc0015b3913114) at 2026-12-26 15:06:10 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7547ebca280472bedddd070f417897e753487093fc3120b3636d43b72e9c24ae) — Pending Bitcoin confirmation — submitted 2026-12-26 15:06 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): ferromagnetism_scale_of_holes_hubbard_model_v2.pdf.ots certifies ferromagnetism_scale_of_holes_hubbard_model_v2.pdf (SHA-256 378a8b4d610bce59d4d7449c95a1ad64e0ca602c10bf32c954dc0015b3913114) — Pending Bitcoin confirmation — submitted 2026-12-26 15:06 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 7547ebca280472bedddd070f417897e753487093fc3120b3636d43b72e9c24ae) — Confirmed in Bitcoin block #981698 at 2026-12-26 15:32:26 UTC (block 000000000000000000013cea058227ea7468d59bf2931da44c0e34a2114d0a40).
+- OpenTimestamps (.ots): ferromagnetism_scale_of_holes_hubbard_model_v2.pdf.ots certifies ferromagnetism_scale_of_holes_hubbard_model_v2.pdf (SHA-256 378a8b4d610bce59d4d7449c95a1ad64e0ca602c10bf32c954dc0015b3913114) — Confirmed in Bitcoin block #981698 at 2026-12-26 15:32:26 UTC (block 000000000000000000013cea058227ea7468d59bf2931da44c0e34a2114d0a40).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
