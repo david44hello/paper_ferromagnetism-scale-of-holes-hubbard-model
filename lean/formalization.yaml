@@ -1,0 +1,174 @@
+version: v0.4
+project:
+  name: >-
+    Ferromagnetism on the scale of the holes in the strongly repulsive Hubbard model
+  description: >-
+    Five compared theorems on the repulsive Hubbard model and the projected t-J model on the square (d = 2) and
+    simple cubic (d = 3) lattices at strong repulsion U > 0 (and U = infinity) and low hole density delta = h/N.
+    The Hamiltonians and ground states are defined concretely on the fermionic Fock space of the even torus
+    Lambda = (Z/LZ)^d with L >= 4 and N = L^d sites. The sector has N-h electrons. The number of empty sites
+    can exceed h at finite U because of double occupation. The hopping amplitude is 1, the Hubbard interaction is
+    U sum_x n_{x,up} n_{x,down}, and the projected t-J interaction is -J sum_{<x,y>} P_{xy} with J = 4/U (and
+    J = 0 at U = infinity). Put R = (U/4)^{1/(d+2)} for finite U. The exchange density a is the limit of the
+    maximum undoped singlet sum per site on even tori, equivalently lim -F_0/(JN) at fixed J > 0.
+    Set tau_2 = pi, tau_3 = 4 pi/3, L_{1,d} = (1 + d/2)^{-1} tau_d/(2 pi)^d, rho(m) =
+    (tau_d/(2 pi)^d) m^{d/2}, kappa_d = (a/L_{1,d})^{2/(d+2)}, rho_* = rho(kappa_d), p = min(1, c/rho_*),
+    m_c = kappa_d for c <= rho_* and rho(m_c) = c for c >= rho_*, and rho(m_infinity) = 1. (1) Theorem 1.1:
+    along sequences of even tori L >= 4 with 1 <= h <= N, delta -> 0, L delta^{1/d} -> infinity, and either
+    U > 0 with delta R^d -> c in [rho_*, infinity] (ground states of H) or U = infinity (ground states of H_{tJ}
+    at J = 0), the translation-averaged spin correlation (1/N) sum_x <S_x . S_{x+y}> tends to 1/4 uniformly for
+    0 < |y| <= ell delta^{-1/d}, for every ell > 0. With the thermodynamic limit first, for every ell, zeta > 0
+    there is delta_0 > 0 such that at every 0 < delta <= delta_0 and finite U >= 4 (1 + zeta) (rho_*/delta)^{(d+2)/d}
+    there exist r > 0 and L_0 such that for all even L >= max(4,L_0) with h <= N and |h/N - delta| <= r delta,
+    every Hubbard ground state has (1/N) sum_x <S_x . S_{x+y}> >= 1/4 - zeta for 0 < |y| <= ell delta^{-1/d}.
+    (2) Theorem 1.2 concerns a window of side ell R about a uniformly chosen site x, for any ell > 0, and A is
+    the event that this window contains an empty site. F_h is the minimum projected energy with h holes. Along
+    even tori L >= 4 with U > 0, 1 <= h <= N, R -> infinity, L/R -> infinity and delta R^d -> c in (0,infinity),
+    take ground states of H or projected states with energy <= F_h + o(NJ), including ground states of H_{tJ}.
+    Exactly one law mu_dpp has the determinantal correlations of 1(-Delta < m_c) on [-ell/2,ell/2]^d and
+    satisfies the following limits. The empty-site positions relative to x, divided by R, converge in law to
+    (1 - p) delta_empty + p mu_dpp, liminf E<S_W^2> (|W|/2)^{-2} >= p, and
+    E<1_A S_W^2> (|W|/2)^{-2} - E<1_A> -> 0. Along even tori L >= 4 with 1 <= h <= N,
+    delta -> 0 and L delta^{1/d} -> infinity, the same conclusions hold with R' = delta^{-1/d} in place of R,
+    p = 1 and m_infinity in place of m_c for exact projected ground states at U = infinity, and, for finite
+    U > 0 with delta R^d -> infinity, for ground states of H and projected states of energy at most
+    F_h + o(delta^{1+2/d} N). The library proves uniqueness from the correlations alone. The spin bounds concern
+    distances on the scale of the hole spacing. The question of long-range order remains open.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, math.SP, math.PR]
+  msc2020: [82B10, 82D40, 81V74, 35P15]
+sources:
+- title: "Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25586833
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25586833
+  relationship: formalizes
+  note: >-
+    Preprint, December 24, 2026 (version 1). Compares Theorem 1.1 at finite and infinite repulsion, its
+    thermodynamic-limit-first remark for finite U and the two regimes of Theorem 1.2. The projected states
+    include near-ground states at finite U and exact ground states at U = infinity. The proof constructs
+    the limiting determinantal law. The library includes Lemmas 2.1 and 2.2, Lemma 3.1(a)-(b),
+    a finite-weight form of (c) and the mean window hole count.
+- title: "Splitting into Two Magnetic Phases Minimizes the Hubbard Doping Energy in Two Dimensions to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25584890
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25584890
+  relationship: background
+  note: >-
+    Preprint, December 2026. The two-dimensional doping energy, phase separation, and pair-function framework.
+    The imported parts of HubbardPlane are included with their proofs.
+- title: "Splitting into Two Magnetic Phases Minimizes the 3D Hubbard Doping Energy to Leading Order at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25583913
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25583913
+  relationship: background
+  note: >-
+    Preprint, December 2026. The three-dimensional doping energy, phase separation, and pair-function framework.
+    The imported parts of HubbardTexture are included with their proofs.
+- title: "A Phase-Separated State Gives the Hubbard Doping Energy Within 3.6 Percent at Strong Repulsion and Light Doping"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25581877
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25581877
+  relationship: background
+  note: >-
+    Preprint, December 2026. Cell spin directions, loop bounds, and phase-separated trial states.
+    The imported parts of HubbardDoping are included with their proofs.
+- title: "Two Holes Bind and Magnetic Phases Coexist in the Repulsive Hubbard Model"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25442552
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25442552
+  relationship: background
+  note: >-
+    Preprint, December 20, 2026. Core lattice Hamiltonians, Schrieffer-Wolff comparison, and exchange density.
+    The imported parts of HubbardCoexistence are included with their proofs.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Ferromagnetism on the scale of the holes in the strongly repulsive Hubbard model
+  abstract: >-
+    In d = 2 and d = 3 the translation-averaged spin correlation tends to 1/4 uniformly on the scale of
+    the hole spacing as delta -> 0 and L delta^{1/d} -> infinity, for Hubbard ground states with delta R^d
+    tending to a value in [rho_*, infinity] or for ground states at U = infinity. Taking the thermodynamic
+    limit first gives a lower bound 1/4 - zeta at sufficiently small positive delta and finite
+    U >= 4 (1 + zeta) (rho_*/delta)^{(d+2)/d} for each zeta > 0. The window theorems describe the limiting
+    mixture of empty and determinantal configurations and give two bounds on spin in these windows.
+status:
+  scope: >-
+    All five compared statements follow without outside results. Theorem 1.1 is compared at finite and
+    infinite U, the thermodynamic-limit-first remark at finite U and Theorem 1.2 in both scaling regimes.
+    The library includes the iterated limit at infinite U, uniqueness from the determinantal correlations
+    alone, Lemmas 2.1 and 2.2 and convergence of mean window hole counts. For projected states near the ground energy it proves
+    Lemma 3.1(a)-(b) and a finite-weight form of (c). The window proof separately derives estimates for the
+    coupled label law. Remarks on uniform integrability, the fraction of holes in ferromagnetic regions and
+    the physical exclusions of polarons, droplets and stripes are outside the formalized conclusions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    In theorem_1_1_iterated, the finite-torus density tolerance |h/N - delta| <= r delta is stated explicitly.
+    In both window theorems exactly one law is determinantal with the specified kernel and has the stated
+    limits. The library also proves uniqueness from the correlations alone in Holes.dpp_exists_unique_proved.
+    The window theorems allow projected near-ground states for finite U and exact ground states at infinite U.
+    At theta' = 0.535 in d = 2 and theta' = 0.348 in d = 3, analytic estimates cover small and large nonzero
+    momenta. For 1/10 <= |K| <= 10 in d = 2 and 1/100 <= |K| < 100 in d = 3 the proof uses rational certificates
+    evaluated by Lean's kernel. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HubbardFerro
+  statements:
+  - source: "Theorem 1.1 (finite U, c in [rho_*, infinity]). d = 2 and d = 3. Ground states (pure or mixed) of H along even tori L >= 4 with U > 0, 1 <= h <= N, delta -> 0, L delta^{1/d} -> infinity, and delta R^d -> c in [rho_*, infinity]. For every ell > 0, (1/N) sum_x <S_x . S_{x+y}> tends to 1/4 uniformly for 0 < |y| <= ell delta^{-1/d}."
+    lean: HubbardFerro.theorem_1_1_finiteU
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1 (U = infinity). d = 2 and d = 3. Ground states (pure or mixed) of the U = infinity projected model along even tori L >= 4 with 1 <= h <= N, delta -> 0, and L delta^{1/d} -> infinity. For every ell > 0, (1/N) sum_x <S_x . S_{x+y}> tends to 1/4 uniformly for 0 < |y| <= ell delta^{-1/d}."
+    lean: HubbardFerro.theorem_1_1_infU
+    module: RegistryChallenge
+    status: proved
+  - source: "Remark after Theorem 1.1 (thermodynamic limit first). d = 2 and d = 3. For every ell, zeta > 0 there is delta_0 > 0 such that for every 0 < delta <= delta_0 and finite U >= 4 (1 + zeta) (rho_*/delta)^{(d+2)/d}, there exist r > 0 and L_0 such that on all even tori L >= max(4,L_0) with h <= N and |h/N - delta| <= r delta, every Hubbard ground state has (1/N) sum_x <S_x . S_{x+y}> >= 1/4 - zeta for all 0 < |y| <= ell delta^{-1/d}."
+    lean: HubbardFerro.theorem_1_1_iterated
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (0 < c < infinity). d = 2 and d = 3, 0 < c < infinity, ell > 0. A sequence of Hubbard ground states or a sequence of projected states with energy <= F_h + o(NJ), along even tori L >= 4 with 1 <= h <= N and U > 0, R -> infinity, L/R -> infinity, delta R^d -> c. Exactly one law mu_dpp has the determinantal correlations of 1(-Delta < m_c) on [-ell/2, ell/2]^d and satisfies convergence in law of rescaled empty-site positions in W_ell(x) to (1 - p) delta_empty + p mu_dpp, liminf E<S_W^2> (|W|/2)^{-2} >= p, and E<1_A S_W^2> (|W|/2)^{-2} - E<1_A> -> 0."
+    lean: HubbardFerro.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 (U = infinity or delta R^d -> infinity). d = 2 and d = 3, ell > 0. A sequence of exact ground states at U = infinity or, for finite U > 0 with delta R^d -> infinity, a sequence of Hubbard ground states or a sequence of projected states with energy <= F_h + o(delta^{1+2/d} N), along even tori L >= 4 with 1 <= h <= N, delta -> 0, and L delta^{1/d} -> infinity. With R' = delta^{-1/d}, p = 1, and m_infinity: exactly one law mu_dpp has the specified determinantal correlations and satisfies convergence in law to mu_dpp, liminf E<S_W^2> (|W|/2)^{-2} >= 1, and E<1_A S_W^2> (|W|/2)^{-2} - E<1_A> -> 0."
+    lean: HubbardFerro.theorem_1_2_inf
+    module: RegistryChallenge
+    status: proved

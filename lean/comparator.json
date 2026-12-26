@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HubbardFerro.theorem_1_1_finiteU",
+    "HubbardFerro.theorem_1_1_infU",
+    "HubbardFerro.theorem_1_1_iterated",
+    "HubbardFerro.theorem_1_2",
+    "HubbardFerro.theorem_1_2_inf"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
