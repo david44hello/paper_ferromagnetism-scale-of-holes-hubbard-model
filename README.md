@@ -1,9 +1,9 @@
 # Light Doping Makes the Strongly Repulsive Hubbard Model Ferromagnetic on the Scale of the Holes
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-24)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/PZGJZ.CTNMR  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25586833  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25659628  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25586832
 
 ## Abstract
@@ -18,25 +18,31 @@ The proof covers spin correlations on the scale of the hole spacing and the limi
 
 Lean 4 source: https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/tree/main/lean
 
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_ferromagnetism-scale-of-holes-hubbard-model/
+
 ## Contents
 
-- `paper/ferromagnetism_scale_of_holes_hubbard_model_v1.pdf`: the paper (v1, 10 pages).
-- `paper/ferromagnetism_scale_of_holes_hubbard_model_v1.tex`: its LaTeX source.
-- `lean/` contains the proofs and verification instructions.
+- `paper/ferromagnetism_scale_of_holes_hubbard_model_v2.pdf`: the paper (v2, 10 pages).
+- `paper/ferromagnetism_scale_of_holes_hubbard_model_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean files and root documentation are licensed under the [Apache License 2.0](LICENSE-APACHE). See [LICENSE](LICENSE) for details.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1.00`** — [`timestamps/v1.00/TIMESTAMP_PROOF.md`](timestamps/v1.00/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.00/SHA256SUMS.txt`](timestamps/v1.00/SHA256SUMS.txt) (733 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:52:19 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:52 UTC`)
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 03:21:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981385** (`2026-12-24 03:40:08 UTC`)
+- **`v1.00`** — [`timestamps/v1.00/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/blob/main/timestamps/v1.00/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.00/SHA256SUMS.txt`](https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/blob/main/timestamps/v1.00/SHA256SUMS.txt) (733 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:52:19 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:52 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_ferromagnetism-scale-of-holes-hubbard-model/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-24 03:21:27 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981385** (`2026-12-24 03:40:08 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
